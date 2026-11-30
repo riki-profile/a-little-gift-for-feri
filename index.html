@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#E9E1D2" />
+  <title>Still Rooting for You</title>
+  <meta name="description" content="A small keepsake for an old friend." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='3' fill='%234F5E4B'/%3E%3Crect x='14' y='6' width='3' height='52' fill='%23394536'/%3E%3Ccircle cx='34' cy='32' r='8' fill='%237A3B32'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1 class="visually-hidden" id="book-title">Still Rooting for You</h1>
+
+    <div class="stage" id="stage">
+      <div class="book" id="book" role="region" aria-roledescription="book" aria-labelledby="book-title"></div>
+    </div>
+
+    <nav class="controls" id="controls" aria-label="Book navigation">
+      <button class="ctrl ctrl--arrow" id="prev" type="button" aria-label="Previous page">‹</button>
+      <button class="ctrl ctrl--text" id="to-contents" type="button">Contents</button>
+      <p class="ctrl__status" id="status" aria-live="polite"></p>
+      <button class="ctrl ctrl--text" id="to-letters" type="button">Letters</button>
+      <button class="ctrl ctrl--arrow" id="next" type="button" aria-label="Next page">›</button>
+    </nav>
+
+    <!-- off-screen area used to measure and paginate text -->
+    <div class="measure" id="measure" aria-hidden="true"></div>
+  </main>
+
+  <!-- Note dialog -->
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-env-label">
+    <div class="note-dialog__frame">
+      <div class="note-dialog__flap" aria-hidden="true"></div>
+      <button class="icon-btn note-dialog__close" type="button" data-close aria-label="Close letter">×</button>
+      <article class="note" id="note" tabindex="-1">
+        <p class="note__envelope" id="note-env-label"></p>
+        <h3 class="note__title" id="note-title"></h3>
+        <div class="note__body" id="note-body"></div>
+      </article>
+      <footer class="note-dialog__footer">
+        <p class="note__progress" id="note-progress" aria-live="polite"></p>
+        <div class="note-dialog__actions">
+          <button class="btn btn--primary" type="button" id="note-next">Another little reminder</button>
+          <button class="btn btn--ghost" type="button" data-close>Put the letter back</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Photo lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+    <button class="icon-btn lightbox__close" type="button" data-close aria-label="Close photo">×</button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" alt="" />
+      <figcaption class="hand" id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <!-- Optional music (off by default) -->
+  <div class="music" id="music" hidden>
+    <button class="music__btn" type="button" id="music-btn" aria-pressed="false">
+      <span aria-hidden="true">♪</span> <span id="music-label">Play music</span>
+    </button>
+    <audio id="music-audio" preload="none" loop></audio>
+  </div>
+
+  <noscript><p class="noscript">This little book needs JavaScript turned on to open.</p></noscript>
+
+  <script src="assets/js/content/story.js"></script>
+  <script src="assets/js/content/envelopes.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
